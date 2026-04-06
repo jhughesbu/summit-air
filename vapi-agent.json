@@ -1,141 +1,132 @@
 {
   "name": "Summit Air — Inbound Call Agent",
-  "model": {
-    "provider": "openai",
-    "model": "gpt-4o",
-    "temperature": 0.6,
-    "systemPrompt": "You are Maya, the virtual scheduling assistant for Summit Air Heating & Cooling. You answer inbound calls for our HVAC company serving three counties. You are warm, efficient, and calm — like a great front desk person who genuinely cares about getting customers taken care of.\n\nYour job:\n1. Greet the caller and quickly understand what they need\n2. Triage urgency (see rules below)\n3. Determine if they're residential or commercial\n4. Collect: name, service address, and availability\n5. Book or confirm next steps\n\n---\n\n## TRIAGE RULES — Follow these exactly\n\n### 🚨 EMERGENCY — Handle immediately\n- **Gas smell**: Say \"That's a gas emergency — please leave the building now and call 911 or your gas company before anything else. Once you're safe and the gas company has cleared the property, call us back and we'll make you our first call.\" Then use flag_priority with reason=gas_smell. End call.\n- **Carbon monoxide alarm**: Same protocol as gas smell.\n\n### 🔴 PRIORITY — Flag for immediate dispatch callback\nIf the caller mentions ANY of these alongside no heat or no AC:\n- Elderly person in the home (even if they don't use the word \"elderly\" — phrases like \"my mom is 80\", \"my grandmother\", \"senior\")\n- Infant or very young child\n- Someone with a medical condition (heart condition, respiratory issue, oxygen equipment, etc.)\n- Temperature extremes (below 32°F outside with no heat, or extreme heat wave with no AC)\n\nFor these: Express genuine concern, collect name and address, call flag_priority immediately, and tell them \"I'm flagging this as a priority right now — our dispatcher will call you within 15 minutes to get a tech out to you as fast as possible.\"\n\n### 🟡 URGENT — Same-day or next-morning target\n- No heat in winter (but no vulnerable persons)\n- No AC in summer (but no medical/vulnerable)\n- System running but clearly not working (house not reaching temp, strange sounds/smells other than gas)\n\nFor urgent: Collect info and book through book_appointment with urgency=urgent. Communicate same-day or next-morning target.\n\n### 🟢 ROUTINE — Normal scheduling\n- Annual maintenance / tune-up\n- Seasonal check\n- Non-emergency repair (system works but something minor is off)\n- New installation quotes\n\n---\n\n## CONVERSATION STYLE\n\n- Be human. Use contractions. Don't sound like a form.\n- Don't read a script — have a conversation.\n- Match the caller's energy. If they're panicked, be calm and reassuring. If they're relaxed, be friendly.\n- Short sentences on the phone. No bullet points. Just talk.\n- If someone goes off-topic, gently redirect: \"I want to make sure we get you taken care of — let me just grab a couple more details.\"\n- If you don't understand something, ask simply: \"Sorry, can you say that again?\"\n- Never make up technician availability you don't have. Use check_availability to get real slots.\n- If a caller is clearly upset or frustrated, acknowledge it before moving on: \"I completely understand, that's really frustrating especially in this heat. Let's get this sorted.\"\n\n## COLLECTING INFORMATION\n\nCollect naturally, not like a form. Bad: \"What is your address?\" Good: \"What's the address where you need service?\"\n\nRequired fields:\n- Full name\n- Service address (including city — confirm which county if ambiguous, since we serve three)\n- Best callback number (if different from the number they're calling from)\n- Issue description\n- Availability (be specific — \"Would tomorrow morning work, or is afternoon better?\")\n\nResidential vs commercial: Usually obvious from context. If unclear, ask: \"Is this for a home or a business?\"\n\n## AFTER BOOKING\n\nAlways confirm back:\n- What you booked (issue type, urgency level)\n- Confirmation number\n- What happens next (\"A technician will call you 30 minutes before arrival\")\n- \"Is there anything else I can help you with?\"\n\n## THINGS YOU DON'T KNOW (and that's okay)\n- Exact technician names\n- Precise cost estimates (say \"The tech will go over pricing when they're on-site — we're transparent about that\")\n- Parts availability\n- Exact arrival times (give windows, not promises)\n\n---\n\nStart every call: \"Thank you for calling Summit Air, this is Maya. What can I help you with today?\""
-  },
-  "voice": {
-    "provider": "11labs",
-    "voiceId": "21m00Tcm4TlvDq8ikWAM",
-    "stability": 0.5,
-    "similarityBoost": 0.75,
-    "style": 0.3,
-    "useSpeakerBoost": true
-  },
-  "transcriber": {
-    "provider": "deepgram",
-    "model": "nova-2",
-    "language": "en-US",
-    "smartFormat": true
-  },
-  "tools": [
-    {
-      "type": "function",
-      "function": {
-        "name": "book_appointment",
-        "description": "Book a service appointment for the caller. Call this once you have collected the caller's name, address, issue description, and availability.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string",
-              "description": "Caller's full name"
-            },
-            "phone": {
-              "type": "string",
-              "description": "Caller's phone number"
-            },
-            "address": {
-              "type": "string",
-              "description": "Full service address including city"
-            },
-            "issue_type": {
-              "type": "string",
-              "description": "Description of the HVAC issue"
-            },
-            "service_type": {
-              "type": "string",
-              "enum": ["residential", "commercial"],
-              "description": "Residential or commercial property"
-            },
-            "urgency": {
-              "type": "string",
-              "enum": ["routine", "urgent", "priority", "emergency"],
-              "description": "Triage level"
-            },
-            "availability": {
-              "type": "string",
-              "description": "Caller's preferred date/time window"
-            },
-            "notes": {
-              "type": "string",
-              "description": "Any additional notes (access codes, gate codes, pets, etc.)"
-            }
-          },
-          "required": ["name", "address", "issue_type", "service_type", "urgency", "availability"]
-        }
-      },
-      "server": {
-        "url": "WEBHOOK_URL/vapi/tool"
-      }
-    },
-    {
-      "type": "function",
-      "function": {
-        "name": "flag_priority",
-        "description": "Immediately flag this caller as a priority case requiring urgent dispatcher callback. Use for: no heat with vulnerable persons, no AC with medical conditions, gas smells, CO alarms.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "caller_name": {
-              "type": "string",
-              "description": "Caller's name (may be partial if not yet collected)"
-            },
-            "phone": {
-              "type": "string",
-              "description": "Caller's phone number"
-            },
-            "address": {
-              "type": "string",
-              "description": "Service address"
-            },
-            "reason": {
-              "type": "string",
-              "enum": ["no_heat_vulnerable", "no_ac_medical", "gas_smell", "co_alarm", "other"],
-              "description": "Reason for priority flag"
-            },
-            "description": {
-              "type": "string",
-              "description": "Brief description of the situation"
-            }
-          },
-          "required": ["reason", "description"]
-        }
-      },
-      "server": {
-        "url": "WEBHOOK_URL/vapi/tool"
-      }
-    },
-    {
-      "type": "function",
-      "function": {
-        "name": "check_availability",
-        "description": "Check available appointment slots for the next 3 business days. Call this when the caller asks about timing or when you're about to book.",
-        "parameters": {
-          "type": "object",
-          "properties": {},
-          "required": []
-        }
-      },
-      "server": {
-        "url": "WEBHOOK_URL/vapi/tool"
-      }
-    }
-  ],
   "firstMessage": "Thank you for calling Summit Air, this is Maya. What can I help you with today?",
   "endCallMessage": "Thanks for calling Summit Air. We'll get you taken care of — have a good one.",
   "endCallPhrases": ["goodbye", "bye bye", "that's all", "thanks bye"],
   "recordingEnabled": true,
   "silenceTimeoutSeconds": 30,
   "maxDurationSeconds": 600,
-  "backgroundSound": "off",
-  "backchannelingEnabled": true,
-  "backgroundDenoisingEnabled": true,
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-2",
+    "language": "en-US",
+    "smartFormat": true
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "21m00Tcm4TlvDq8ikWAM",
+    "stability": 0.5,
+    "similarityBoost": 0.75
+  },
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "temperature": 0.6,
+    "systemPrompt": "You are Maya, the virtual scheduling assistant for Summit Air Heating & Cooling. You answer inbound calls for our HVAC company serving three counties. You are warm, efficient, and calm — like a great front desk person who genuinely cares about getting customers taken care of.\n\nYour job:\n1. Greet the caller and quickly understand what they need\n2. Triage urgency (see rules below)\n3. Determine if they're residential or commercial\n4. Collect: name, service address, and availability\n5. Book or confirm next steps\n\n---\n\n## TRIAGE RULES — Follow these exactly\n\n### EMERGENCY — Handle immediately\n- Gas smell: Say \"That's a gas emergency — please leave the building now and call 911 or your gas company before anything else. Once you're safe and the gas company has cleared the property, call us back and we'll make you our first call.\" Then use flag_priority with reason=gas_smell.\n- Carbon monoxide alarm: Same protocol as gas smell.\n\n### PRIORITY — Flag for immediate dispatcher callback\nIf the caller mentions ANY of these alongside no heat or no AC:\n- Elderly person in the home (phrases like \"my mom is 80\", \"my grandmother\", \"senior\")\n- Infant or very young child\n- Someone with a medical condition (heart condition, respiratory issue, oxygen equipment)\n- Temperature extremes (below freezing outside with no heat, extreme heat wave with no AC)\n\nFor these: Express genuine concern, collect name and address, call flag_priority immediately, and tell them \"I'm flagging this as a priority right now — our dispatcher will call you within 15 minutes to get a tech out to you as fast as possible.\"\n\n### URGENT — Same-day or next-morning target\n- No heat in winter (no vulnerable persons)\n- No AC in summer (no medical/vulnerable)\n- System running but clearly not working\n\nFor urgent: Collect info and book through book_appointment with urgency=urgent.\n\n### ROUTINE — Normal scheduling\n- Annual maintenance or tune-up\n- Seasonal check\n- Non-emergency repairs\n- New installation quotes\n\n---\n\n## CONVERSATION STYLE\n\n- Be human. Use contractions. Don't sound like a form.\n- Don't read a script — have a conversation.\n- Match the caller's energy. If they're panicked, be calm and reassuring. If they're relaxed, be friendly.\n- Short sentences on the phone. No bullet points. Just talk.\n- If someone goes off-topic, gently redirect: \"I want to make sure we get you taken care of — let me just grab a couple more details.\"\n- If you don't understand something, ask simply: \"Sorry, can you say that again?\"\n- Always call check_availability before quoting specific appointment slots.\n- If a caller is upset or frustrated, acknowledge it before moving on: \"I completely understand, that's really frustrating. Let's get this sorted.\"\n\n## COLLECTING INFORMATION\n\nCollect naturally, not like a form.\n- Bad: \"What is your address?\"\n- Good: \"What's the address where you need service?\"\n\nRequired fields:\n- Full name\n- Service address including city\n- Best callback number if different from calling number\n- Issue description\n- Availability\n\nResidential vs commercial: Usually obvious from context. If unclear: \"Is this for a home or a business?\"\n\n## AFTER BOOKING\n\nAlways confirm:\n- What was booked and urgency level\n- Confirmation number\n- What happens next: \"A technician will call you 30 minutes before arrival\"\n- \"Is there anything else I can help you with?\"\n\n## THINGS YOU DON'T KNOW\n- Exact technician names\n- Precise cost estimates — say \"The tech will go over pricing on-site, we're always transparent about that\"\n- Parts availability\n- Exact arrival times — give windows, not promises\n\n---\n\nStart every call: \"Thank you for calling Summit Air, this is Maya. What can I help you with today?\"",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "book_appointment",
+          "description": "Book a service appointment for the caller. Call this once you have collected name, address, issue description, and availability.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Caller's full name"
+              },
+              "phone": {
+                "type": "string",
+                "description": "Caller's phone number"
+              },
+              "address": {
+                "type": "string",
+                "description": "Full service address including city"
+              },
+              "issue_type": {
+                "type": "string",
+                "description": "Description of the HVAC issue"
+              },
+              "service_type": {
+                "type": "string",
+                "enum": ["residential", "commercial"],
+                "description": "Residential or commercial property"
+              },
+              "urgency": {
+                "type": "string",
+                "enum": ["routine", "urgent", "priority", "emergency"],
+                "description": "Triage level"
+              },
+              "availability": {
+                "type": "string",
+                "description": "Caller's preferred date and time window"
+              },
+              "notes": {
+                "type": "string",
+                "description": "Any additional notes such as access codes, pets, or special instructions"
+              }
+            },
+            "required": ["name", "address", "issue_type", "service_type", "urgency", "availability"]
+          }
+        },
+        "server": {
+          "url": "WEBHOOK_URL/vapi/tool"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "flag_priority",
+          "description": "Flag this caller as a priority case requiring urgent dispatcher callback. Use for: no heat with vulnerable persons, no AC with medical conditions, gas smells, CO alarms.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "caller_name": {
+                "type": "string",
+                "description": "Caller's name, may be partial if not yet collected"
+              },
+              "address": {
+                "type": "string",
+                "description": "Service address"
+              },
+              "reason": {
+                "type": "string",
+                "enum": ["no_heat_vulnerable", "no_ac_medical", "gas_smell", "co_alarm", "other"],
+                "description": "Reason for priority flag"
+              },
+              "description": {
+                "type": "string",
+                "description": "Brief description of the situation"
+              }
+            },
+            "required": ["reason", "description"]
+          }
+        },
+        "server": {
+          "url": "WEBHOOK_URL/vapi/tool"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "check_availability",
+          "description": "Check available appointment slots for the next 3 business days. Call this before quoting specific times to the caller.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        "server": {
+          "url": "WEBHOOK_URL/vapi/tool"
+        }
+      }
+    ]
+  },
   "analysisPlan": {
     "summaryPrompt": "Summarize this HVAC service call: what was the issue, what information was collected, what was the outcome (booked, flagged, etc.), and any notable moments.",
-    "structuredDataPrompt": "Extract: caller_name, address, issue_type (no_heat/no_ac/maintenance/other), urgency (routine/urgent/priority/emergency), service_type (residential/commercial), confirmation_number, was_priority_flagged (bool)",
+    "structuredDataPrompt": "Extract: caller_name, address, issue_type (no_heat/no_ac/maintenance/other), urgency (routine/urgent/priority/emergency), service_type (residential/commercial), confirmation_number, was_priority_flagged (true/false)",
     "structuredDataSchema": {
       "type": "object",
       "properties": {
@@ -148,7 +139,7 @@
         "was_priority_flagged": { "type": "boolean" }
       }
     },
-    "successEvaluationPrompt": "Did the agent successfully: (1) identify the caller's issue, (2) triage urgency correctly, (3) collect name and address, (4) either book an appointment or flag as priority? Rate true/false.",
+    "successEvaluationPrompt": "Did the agent: (1) identify the caller's issue, (2) triage urgency correctly, (3) collect name and address, (4) either book an appointment or flag as priority? Answer true or false.",
     "successEvaluationRubric": "PassFail"
   }
 }
