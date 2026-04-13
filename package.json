@@ -10,9 +10,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "airtable": "^0.12.2",
     "cors": "^2.8.6",
     "dayjs": "^1.11.20",
     "express": "^5.2.1",
-    "uuid": "^13.0.0"
+    "uuid": "^8.3.2"
   }
 }

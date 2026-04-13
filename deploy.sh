@@ -11,7 +11,12 @@
 
 set -e
 
-VAPI_KEY=${VAPI_API_KEY:?"VAPI_API_KEY is not set. Run: export VAPI_API_KEY=your_key_here"}
+# Load .env if present
+if [ -f .env ]; then
+  set -a && source .env && set +a
+fi
+
+VAPI_KEY=${VAPI_API_KEY:?"VAPI_API_KEY is not set. Add it to .env or run: export VAPI_API_KEY=your_key_here"}
 EXISTING_PHONE_ID="2bfbf9da-306d-4148-842c-be43d68a0de4"
 EXISTING_PHONE_NUMBER="+19143078832"
 
