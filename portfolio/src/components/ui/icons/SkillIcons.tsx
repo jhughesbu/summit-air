@@ -1,178 +1,20 @@
-interface IconProps {
-  className?: string
-}
+interface IconProps { className?: string }
 
-function TypeScriptIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="3" fill="#3178c6" />
-      <path d="M13.5 15.5v1.5c.4.2.9.3 1.4.3 1.8 0 2.9-1 2.9-2.5 0-1.3-.7-2-2.1-2.5-.9-.3-1.2-.6-1.2-1 0-.4.3-.7.9-.7.5 0 .9.2 1.3.5l.8-1.2c-.5-.4-1.2-.6-2-.6-1.6 0-2.7.9-2.7 2.3 0 1.2.7 2 2.1 2.5.9.3 1.2.6 1.2 1.1 0 .5-.4.8-1 .8-.6 0-1.2-.3-1.6-.5zm-4.3-4.5H11v-1.5H7v7h4.5v-1.5H8.5v-1.5H11v-1.5H8.5v-1z" fill="white" />
-    </svg>
-  )
-}
-
-function JavaScriptIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="3" fill="#f7df1e" />
-      <path d="M7 17.5c.4.7 1 1.2 2.1 1.2 1.2 0 2-.6 2-1.7v-5.5H9.6v5.4c0 .5-.3.7-.7.7-.4 0-.7-.3-.9-.6L7 17.5zm5.5-.2c.5.9 1.4 1.4 2.5 1.4 1.3 0 2.2-.7 2.2-1.8 0-1.1-.7-1.5-1.8-2l-.4-.2c-.6-.2-.9-.4-.9-.8 0-.3.2-.5.7-.5.4 0 .7.2.9.6l1.1-.7c-.5-.9-1.1-1.2-2-1.2-1.2 0-2 .7-2 1.7 0 1 .7 1.5 1.7 1.9l.4.2c.6.3 1 .5 1 .9 0 .4-.4.7-1 .7-.7 0-1.1-.4-1.4-.9l-1 .7z" fill="#000" />
-    </svg>
-  )
-}
-
-function PythonIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <path d="M12 2C8.5 2 8 3.7 8 5v2h4v1H6C4.3 8 3 9.3 3 12s1.3 4 3 4h1v-2.5c0-1.7 1.3-3 3-3h4c1.7 0 3-1.3 3-3V5c0-1.7-1.3-3-3-3zm-1.5 2.5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z" fill="#3572a5" />
-      <path d="M18 8h-1v2.5c0 1.7-1.3 3-3 3H10c-1.7 0-3 1.3-3 3V19c0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3v-2H12v-1h6c1.7 0 3-1.3 3-4s-1.3-4-3-4zm-4.5 10.5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z" fill="#ffd43b" />
-    </svg>
-  )
-}
-
-function SQLIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="3" fill="#336791" />
-      <text x="4" y="16" fontSize="9" fontFamily="monospace" fontWeight="bold" fill="white">SQL</text>
-    </svg>
-  )
-}
-
-function NextJsIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="currentColor">
-      <path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 0 1-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 0 0-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 0 0-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 0 1-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 0 1-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 0 1 .174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 0 0 4.735 7.17l1.9 2.879.096-.063a12.317 12.317 0 0 0 2.466-2.163 11.944 11.944 0 0 0 2.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 0 0-2.499-.523A33.119 33.119 0 0 0 11.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 0 1 .237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 0 1 .233-.296c.096-.05.13-.054.5-.054z" fill="white"/>
-    </svg>
-  )
-}
-
-function ReactIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="#61dafb">
-      <circle cx="12" cy="12" r="2.05" />
-      <path d="M12 6.45c3.7 0 7.1.5 9.6 1.4.9.3 1.6.7 2.1 1.1.5.4.8.9.8 1.5 0 .6-.3 1.1-.8 1.5-.5.4-1.2.8-2.1 1.1-2.5.9-5.9 1.4-9.6 1.4s-7.1-.5-9.6-1.4c-.9-.3-1.6-.7-2.1-1.1C-.2 11.6-.5 11.1-.5 10.5c0-.6.3-1.1.8-1.5.5-.4 1.2-.8 2.1-1.1 2.5-.9 5.9-1.4 9.6-1.4z" strokeWidth="1" stroke="#61dafb" fill="none"/>
-      <path d="M8.3 9.25C10.15 6.05 12.4 3.6 14.5 2.2c.7-.5 1.4-.8 2-.9.6-.1 1.2 0 1.6.4.4.4.6 1 .5 1.7-.1.7-.4 1.4-.9 2.2-1.4 2.1-3.8 4.35-6.95 6.2s-6.3 2.85-8.7 2.9c-.8 0-1.5-.1-2-.4-.5-.3-.8-.7-.8-1.3 0-.6.3-1.2.8-1.8.5-.6 1.2-1.1 2-1.6 1.4-.9 3.15-1.7 5.25-2.4" strokeWidth="1" stroke="#61dafb" fill="none"/>
-      <path d="M8.3 11.75C10.15 14.95 12.4 17.4 14.5 18.8c.7.5 1.4.8 2 .9.6.1 1.2 0 1.6-.4.4-.4.6-1 .5-1.7-.1-.7-.4-1.4-.9-2.2-1.4-2.1-3.8-4.35-6.95-6.2S4.45 6.25 2.05 6.2c-.8 0-1.5.1-2 .4-.5.3-.8.7-.8 1.3 0 .6.3 1.2.8 1.8.5.6 1.2 1.1 2 1.6 1.4.9 3.15 1.7 5.25 2.45" strokeWidth="1" stroke="#61dafb" fill="none"/>
-    </svg>
-  )
-}
-
-function NodeJsIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="#339933">
-      <path d="M12 1.85c-.27 0-.55.07-.78.2l-7.44 4.3c-.48.28-.78.8-.78 1.36v8.58c0 .56.3 1.08.78 1.36l1.95 1.12c.95.46 1.27.46 1.71.46.14 0 .28-.01.41-.04V12c0-.23.19-.42.42-.42h1.66c.23 0 .42.19.42.42v6.92c.4.2.8.3 1.2.3.4 0 .79-.09 1.15-.27l7.44-4.3c.48-.28.77-.8.77-1.36V7.71c0-.56-.29-1.08-.77-1.36l-7.44-4.3c-.23-.13-.5-.2-.77-.2m.04 2.13l6.56 3.79-2.56 1.48L9.48 5.46l2.56-1.48m-7.06 4.1l2.57 1.48v2.95l-2.57-1.48V8.08m14.12 0v2.95l-2.57 1.48V9.56l2.57-1.48m-7.06 4.1l2.56 1.48v2.95l-2.56-1.48v-2.95z"/>
-    </svg>
-  )
-}
-
-function ExpressIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="white">
-      <path d="M24 18.588a1.529 1.529 0 0 1-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 0 1-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 0 1 1.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 0 1 1.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 0 0 0 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 0 0 2.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 0 1-2.589 3.957 6.272 6.272 0 0 1-7.306-.933 6.575 6.575 0 0 1-1.64-3.685c-.008-.zz6-.014-1.148-.139-1.999zm1.180-.7h8.359c-.063-3.979-2.69-6.429-5.958-5.962-2.568.374-4.228 2.348-2.401 5.962z"/>
-    </svg>
-  )
-}
-
-function TailwindIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="#06b6d4">
-      <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/>
-    </svg>
-  )
-}
-
-function GitIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="#f05032">
-      <path d="M23.546 10.93L13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.617-2.581L13.1 8.422v6.828a1.836 1.836 0 0 1 .48 3.302 1.836 1.836 0 0 1-2.29-2.89 1.836 1.836 0 0 1 .578-.372v-6.89a1.836 1.836 0 0 1-.997-2.404L8.186 3.26.45 10.972a1.55 1.55 0 0 0 0 2.188L10.93 23.64a1.55 1.55 0 0 0 2.187 0l10.428-10.43a1.55 1.55 0 0 0 0-2.187"/>
-    </svg>
-  )
-}
-
-function VapiIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="6" fill="#7c3aed" />
-      <path d="M7 8l3 8 2-5 2 5 3-8" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function AirtableIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="4" fill="#18bfff" />
-      <rect x="5" y="6" width="14" height="3" rx="1" fill="white" />
-      <rect x="5" y="11" width="6" height="3" rx="1" fill="white" opacity="0.8" />
-      <rect x="13" y="11" width="6" height="3" rx="1" fill="white" opacity="0.8" />
-      <rect x="5" y="16" width="6" height="2" rx="1" fill="white" opacity="0.6" />
-      <rect x="13" y="16" width="6" height="2" rx="1" fill="white" opacity="0.6" />
-    </svg>
-  )
-}
-
-function OpenAIIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="white">
-      <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387 2.019-1.168a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.411-.663zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/>
-    </svg>
-  )
-}
-
-function VercelIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="white">
-      <path d="M24 22.525H0l12-21.05 12 21.05z" />
-    </svg>
-  )
-}
-
-function RailwayIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="none">
-      <rect width="24" height="24" rx="5" fill="#0b0d0e" />
-      <path d="M5 7h14M5 12h14M5 17h14" stroke="white" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="9" cy="7" r="1.5" fill="#6d28d9" />
-      <circle cx="15" cy="12" r="1.5" fill="#6d28d9" />
-      <circle cx="11" cy="17" r="1.5" fill="#6d28d9" />
-    </svg>
-  )
-}
-
-function GitHubIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className ?? 'w-full h-full'} fill="white">
-      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-    </svg>
-  )
-}
-
-const ICON_MAP: Record<string, (props: IconProps) => JSX.Element> = {
-  typescript: TypeScriptIcon,
-  javascript: JavaScriptIcon,
-  python:     PythonIcon,
-  sql:        SQLIcon,
-  nextjs:     NextJsIcon,
-  react:      ReactIcon,
-  nodejs:     NodeJsIcon,
-  express:    ExpressIcon,
-  tailwind:   TailwindIcon,
-  git:        GitIcon,
-  vapi:       VapiIcon,
-  airtable:   AirtableIcon,
-  openai:     OpenAIIcon,
-  vercel:     VercelIcon,
-  railway:    RailwayIcon,
-  github:     GitHubIcon,
-}
-
-interface SkillIconProps {
-  name: string
-  className?: string
-}
-
-export function SkillIcon({ name, className }: SkillIconProps) {
-  const Icon = ICON_MAP[name]
-  if (!Icon) return <div className={className ?? 'w-full h-full'} />
-  return <Icon className={className} />
+export const Icons: Record<string, (props: IconProps) => JSX.Element> = {
+  typescript: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#3178C6"/><path d="M13.5 11.5h3V13h-1.5v5h-1.5v-5H12V11.5h1.5zM8.5 11.5h4.5V13h-1.5v5H10v-5H8.5v-1.5z" fill="white"/></svg>),
+  javascript: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#F7DF1E"/><path d="M7 17.5c.4.7 1 1.2 2 1.2 1.1 0 1.7-.5 1.7-1.3 0-.9-.7-1.2-1.8-1.7l-.6-.3C7 14.9 6.3 14 6.3 12.6c0-1.5 1.1-2.7 2.9-2.7 1.2 0 2.1.4 2.7 1.5l-1.5.9c-.3-.5-.6-.7-1.2-.7-.5 0-.9.3-.9.8 0 .5.3.7 1.3 1.2l.6.3c1.5.6 2.2 1.5 2.2 3 0 1.7-1.4 2.8-3.2 2.8-1.8 0-3-.9-3.5-2.2L7 17.5zm7.5.2c.5.8 1.1 1.4 2.3 1.4 1.2 0 2-.6 2-1.5 0-1-.6-1.3-1.6-1.8l-.6-.3C15.3 15 14.5 14.2 14.5 13c0-1.3 1-2.3 2.5-2.3 1.1 0 1.9.4 2.4 1.4l-1.4.9c-.3-.5-.6-.8-1-.8-.5 0-.8.3-.8.7 0 .5.3.7 1.1 1.1l.6.3c1.6.7 2.4 1.5 2.4 3 0 1.7-1.4 2.9-3.3 2.9-1.9 0-3.1-1-3.7-2.3l1.2-.7z" fill="#323330"/></svg>),
+  python: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M12 2C8.5 2 8 3.6 8 5v2h4v1H5.5C3.6 8 2 9.3 2 12s1.6 4 3.5 4H6v-2.5C6 11.5 8 10 10 10h4c2 0 4-1.6 4-3.5V5c0-1.9-1.6-3-4-3H12zm-1 2.5c.5 0 1 .4 1 1s-.5 1-1 1-1-.4-1-1 .5-1 1-1z" fill="#3572A5"/><path d="M12 22c3.5 0 4-1.6 4-3v-2h-4v-1h6.5c1.9 0 3.5-1.3 3.5-4s-1.6-4-3.5-4H18v2.5c0 2-2 3.5-4 3.5h-4c-2 0-4 1.6-4 3.5v2.5c0 1.9 1.6 3 4 3H12zm1-2.5c-.5 0-1-.4-1-1s.5-1 1-1 1 .4 1 1-.5 1-1 1z" fill="#FFD43B"/></svg>),
+  sql: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#1a1a2e"/><ellipse cx="12" cy="7" rx="7" ry="2.5" fill="#00d4ff" opacity="0.8"/><path d="M5 7v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V7" stroke="#00d4ff" strokeWidth="1.2" fill="none" opacity="0.6"/><path d="M5 11v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4" stroke="#00d4ff" strokeWidth="1.2" fill="none" opacity="0.4"/></svg>),
+  nextjs: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="black"/><path d="M8.5 7.5h2v6l5-6h2.5L13 14l5.5 7H16l-4-5.5-1.5 1.8V21h-2V7.5z" fill="white"/></svg>),
+  react: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" strokeWidth="1.2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" strokeWidth="1.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" strokeWidth="1.2" transform="rotate(120 12 12)"/></svg>),
+  nodejs: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="#539E43"/><path d="M12 4l7 4v8l-7 4-7-4V8l7-4z" fill="#6CC24A"/><text x="12" y="14.5" textAnchor="middle" fill="white" fontSize="5" fontFamily="monospace" fontWeight="bold">JS</text></svg>),
+  express: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#1a1a1a"/><text x="4" y="15" fill="#eeeeee" fontSize="7" fontFamily="monospace" fontWeight="bold">exp</text></svg>),
+  tailwind: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M12 6C9.6 6 8.1 7.2 7.5 9.6c.9-1.2 1.95-1.65 3.15-1.35.685.171 1.174.668 1.715 1.219C13.23 10.37 14.22 11.4 16.5 11.4c2.4 0 3.9-1.2 4.5-3.6-.9 1.2-1.95 1.65-3.15 1.35-.685-.171-1.174-.668-1.715-1.219C15.27 7.03 14.28 6 12 6zM7.5 11.4C5.1 11.4 3.6 12.6 3 15c.9-1.2 1.95-1.65 3.15-1.35.685.171 1.174.668 1.715 1.219C8.73 15.77 9.72 16.8 12 16.8c2.4 0 3.9-1.2 4.5-3.6-.9 1.2-1.95 1.65-3.15 1.35-.685-.171-1.174-.668-1.715-1.219C10.77 12.43 9.78 11.4 7.5 11.4z" fill="#38BDF8"/></svg>),
+  vapi: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#1a1a2e"/><circle cx="12" cy="10" r="3" fill="#00ff88" opacity="0.9"/><path d="M7 18c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#00ff88" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.6"/><path d="M5 10.5c0-1 .8-1.5 1.5-1s1 1.2.5 2" stroke="#00d4ff" strokeWidth="1" strokeLinecap="round" fill="none"/><path d="M19 10.5c0-1-.8-1.5-1.5-1s-1 1.2-.5 2" stroke="#00d4ff" strokeWidth="1" strokeLinecap="round" fill="none"/></svg>),
+  airtable: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M11.4 2.3L2.2 6.1c-.6.3-.6 1.1 0 1.4l9.2 3.5c.4.1.8.1 1.2 0l9-3.5c.6-.3.6-1.1 0-1.4l-9-3.8c-.4-.1-.8-.1-1.2 0z" fill="#FCB400"/><path d="M12.8 13v8.5c0 .5.6.9 1.1.7l8-3.2c.3-.1.5-.4.5-.7v-8.5c0-.5-.6-.9-1.1-.7l-8 3.2c-.3.1-.5.4-.5.7z" fill="#18BFFF"/><path d="M10.4 13.4L2.1 10c-.5-.2-1.1.2-1.1.7v8.3c0 .3.2.6.5.7l8 3.3c.5.2 1.1-.2 1.1-.7V14c0-.3-.1-.5-.2-.6z" fill="#F82B60"/></svg>),
+  git: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M23.1 10.9L13.1.9a3 3 0 00-4.2 0L6.7 3.1l2.7 2.7a2.5 2.5 0 013.2 3.2l2.6 2.6a2.5 2.5 0 11-1.5 1.5L11.1 10v6.6a2.5 2.5 0 11-2 0V9.9a2.5 2.5 0 01-1.4-3.2L5.1 4.1l-4.2 4.2a3 3 0 000 4.2l10 10a3 3 0 004.2 0l8-8a3 3 0 000-4.6z" fill="#F05032"/></svg>),
+  openai: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="white"><path d="M22.3 9.2a5.8 5.8 0 00-.5-4.8 6 6 0 00-6.4-2.9A5.8 5.8 0 0011.1 0a6 6 0 00-5.7 4.2 5.8 5.8 0 00-3.9 2.8 6 6 0 00.7 7 5.8 5.8 0 00.5 4.8 6 6 0 006.4 2.9 5.8 5.8 0 004.3 1.9 6 6 0 005.7-4.1 5.8 5.8 0 003.9-2.8 6 6 0 00-.7-7.5z"/></svg>),
+  vercel: ({ className }) => (<svg className={className} viewBox="0 0 24 24"><path d="M12 2L2 19.5h20L12 2z" fill="white"/></svg>),
+  railway: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#0B0D0E"/><path d="M7 7h10v2H7V7zm0 4h8v2H7v-2zm0 4h6v2H7v-2z" fill="#9B59B6" opacity="0.9"/></svg>),
+  github: ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="white"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>),
 }

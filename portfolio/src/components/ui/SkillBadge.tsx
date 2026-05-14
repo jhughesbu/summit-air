@@ -1,27 +1,14 @@
 'use client'
-
 import { motion } from 'framer-motion'
-import { staggerItem, skillHover } from '@/lib/animations'
-import { SkillIcon } from './icons/SkillIcons'
+import { Icons } from './icons/SkillIcons'
 import type { Skill } from '@/lib/skills-data'
 
-interface SkillBadgeProps {
-  skill: Skill
-}
-
-export function SkillBadge({ skill }: SkillBadgeProps) {
+export function SkillBadge({ skill }: { skill: Skill }) {
+  const Icon = Icons[skill.icon]
   return (
-    <motion.div
-      variants={staggerItem}
-      whileHover={skillHover}
-      className="flex flex-col items-center gap-2 p-3 glass-card hover:border-green/20 hover:shadow-glow-green transition-shadow duration-300 cursor-default"
-    >
-      <div className="w-7 h-7 flex items-center justify-center">
-        <SkillIcon name={skill.icon} />
-      </div>
-      <span className="text-xs font-mono text-gray-400 text-center leading-tight">
-        {skill.name}
-      </span>
+    <motion.div whileHover={{ scale: 1.06, transition: { type: 'spring', stiffness: 400, damping: 17 } }} className="glass-card p-3 flex flex-col items-center gap-2 cursor-default hover:border-white/[0.14] transition-colors duration-200">
+      {Icon ? <Icon className="w-7 h-7" /> : <div className="w-7 h-7 rounded bg-white/10 flex items-center justify-center"><span className="text-xs font-mono text-muted">{skill.name.slice(0, 2).toUpperCase()}</span></div>}
+      <span className="text-xs font-mono text-gray-400 text-center leading-tight">{skill.name}</span>
     </motion.div>
   )
 }
